@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Legends Awaken</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="AdventureGame.png"
+</head>
+<body id="body-game"> <div id="pantalla-menu" class="pantalla activa">
+        <h1>Aventura de Texto RPG</h1>
+        <div class="menu-box">
+            <label for="nombre-jugador">Escribe tu Nombre:</label>
+            <input type="text" id="nombre-jugador" placeholder="Aventurero..." maxlength="20">
+            <button id="btn-nueva-partida">Girar Ruleta del Destino</button>
+            <button id="btn-ver-ranking">Ver Ranking</button>
+            <button id="btn-toggle-darkmode">Cambiar Tema</button> </div>
+    </div>
+
+    <div id="pantalla-ruleta" class="pantalla">
+        <h1>Forjando tu Destino...</h1>
+        <div id="ruleta-container">
+            <div id="ruleta-ticker"></div>
+            <div id="ruleta-track"></div>
+        </div>
+        <button id="btn-iniciar-aventura" class="hidden">Comenzar Aventura</button>
+    </div>
+
+    <div id="pantalla-juego" class="pantalla">
+
+        <div id="area-personaje">
+            <h3 id="display-nombre"></h3>
+            <p><strong>Día:</strong> <span id="display-dia">1</span></p>
+            <p><strong>Rango:</strong> <span id="display-rango"></span></p>
+            <p><strong>Nivel:</strong> <span id="display-nivel"></span> | <strong>XP:</strong> <span id="display-xp"></span></p>
+            <p><strong>Oro:</strong> <span id="display-oro">10</span></p>
+
+            <p><strong>Salud:</strong></p>
+            <div id="hp-bar-container">
+                <div id="hp-bar-fill"></div>
+                <span id="display-hp-text">100 / 100</span>
+            </div>
+
+            <ul id="display-stats"></ul>
+            <h4>Habilidades:</h4>
+            <ul id="display-habilidades"></ul>
+            <h4>Inventario:</h4>
+            <ul id="display-inventario"></ul>
+        </div>
+
+        <div id="area-historia">
+            <div id="vista-historia">
+                <h2 id="titulo-escena"></h2>
+                <div id="texto-escena"></div>
+                <div id="opciones-escena"></div>
+            </div>
+            <div id="vista-combate" class="hidden">
+                <h2 id="combate-titulo">¡EN COMBATE!</h2>
+                <div id="enemigo-info">
+                    <h3 id="enemigo-nombre">Goblin</h3>
+                    <p><strong>Salud Enemigo:</strong></p>
+                    <div id="enemigo-hp-bar-container">
+                        <div id="enemigo-hp-bar-fill"></div>
+                        <span id="enemigo-hp-text">30 / 30</span>
+                    </div>
+                </div>
+                <div id="combate-log"></div>
+                <div id="combate-opciones">
+                    <button id="btn-atacar">Atacar</button>
+                    <button id="btn-huir">Huir</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-level-up" class="modal-oculto">
+            <div class="modal-contenido">
+                <h2>¡Has subido de Nivel!</h2>
+                <p>Elige tu nueva habilidad:</p>
+                <div id="opciones-habilidad"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pantalla-ranking" class="pantalla">
+        <h1>Ranking de Mejores Runs</h1>
+        <table id="tabla-ranking">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nombre</th>
+                    <th>Rango Final</th>
+                    <th>Nivel</th>
+                    <th>Kills</th>
+                    <th>Días Vivos</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <button id="btn-volver-menu-1">Volver al Menú</button>
+    </div>
+
+    <div id="pantalla-game-over" class="pantalla">
+        <h1>Fin de la Partida</h1>
+        <div class="menu-box">
+            <h2 id="game-over-titulo">¡HAS MUERTO!</h2>
+            <p>Tu aventura ha terminado, pero tu leyenda quedará registrada.</p>
+            <h3>Resultados de la Run:</h3>
+            <p><strong>Días Sobrevividos:</strong> <span id="run-dias"></span></p>
+            <p><strong>Nivel Alcanzado:</strong> <span id="run-nivel"></span></p>
+            <p><strong>Enemigos Derrotados:</strong> <span id="run-kills"></span></p>
+            <button id="btn-volver-menu-2">Volver al Menú</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
